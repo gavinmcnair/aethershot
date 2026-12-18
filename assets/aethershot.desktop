@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Aethershot
+GenericName=Screenshot Tool
+Comment=Capture the screen, mark it up, copy, save or pin it
+Exec=aethershot gui
+Terminal=false
+Categories=Graphics;Utility;
+Keywords=screenshot;screen;capture;annotate;
+StartupWMClass=aethershot

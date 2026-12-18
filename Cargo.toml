@@ -1,0 +1,47 @@
+[package]
+name = "aethershot"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "GPL-2.0-only"
+description = "Screenshots and annotation with a native Wayland interface: capture, mark up, copy, save or pin"
+keywords = ["screenshot", "annotation", "wayland", "screen-capture"]
+categories = ["command-line-utilities", "multimedia::images"]
+default-run = "aethershot"
+
+[dependencies]
+# GUI. X11 is deliberately not compiled in: the only backend is Wayland.
+eframe = { version = "0.32.3", default-features = false, features = ["accesskit", "default_fonts", "glow", "wayland"] }
+winit = { version = "0.30", default-features = false, features = ["wayland", "wayland-dlopen", "wayland-csd-adwaita"] }
+zbus = { version = "5.5", default-features = false, features = ["async-io", "blocking-api"] }
+
+# Pixels: drawing the annotations, and writing the result
+tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd"] }
+png = "0.17"
+jpeg-encoder = { version = "0.6", default-features = false, features = ["std"] }
+
+# Everything else
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+wl-clipboard-rs = { version = "0.9", default-features = false }
+ab_glyph = "0.2"
+epaint_default_fonts = "0.32"
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging", "unstable"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+rustix = { version = "1", features = ["event"] }
+
+[profile.release]
+lto = "thin"
+strip = true
+
+# For packages: smaller but slow to build.
+# cargo build --profile dist
+[profile.dist]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+
+[dev-dependencies]
+egui_kittest = "0.32.3"
